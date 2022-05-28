@@ -19,21 +19,29 @@ devtools::install_github("bar-woolf/TwoStepCisMR")
 
 TSCMR(Bgo, SEgo, Bgc,  SEgc, Bco, SEco, straps = 1e6)
 
+## Output
+
+Bgo: The adjusted SNP-outcome association.
+
+BSSE: The bootstrapped standard error for the adjusted SNP-outcome association.
+
+EPSE: The standard error for the adjusted SNP-outcome association derived using the propagation of error method. 
+
 ### Arguments
 
-Bgc SNP-confounder associations.
+Bgc: SNP-confounder associations.
 
-Bgo SNP-outcome associations.
+Bgo: SNP-outcome associations.
 
-Bco confounder-outcome association.
+Bco: confounder-outcome association.
 
-SEgc Standard error of the SNP-confounder associations.
+SEgc: Standard error of the SNP-confounder associations.
 
-SEgo Standard error of the SNP-outcome associations.
+SEgo: Standard error of the SNP-outcome associations.
 
-SEco Standard error of the confounder-outcome association.
+SEco: Standard error of the confounder-outcome association.
 
-straps Number of iterations for the bootstrap standard error
+straps: Number of iterations for the bootstrap standard error
 
 
 ## Example
