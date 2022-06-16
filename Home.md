@@ -2,10 +2,13 @@
 
 ## Background 
 
-Many biases in polygenic MR can be removed using multi-variable MR. However, because Cis-MR typically only involves a few correlated variants, this method cannot be used to attenuate any bias. Here we use the product of coefficients methods, instead, as a way of attenuating bias in a cis-MR setting, and provide an R function for implementing our proposal. Please see [insert DIO] for more details.
+Many biases in polygenic MR can be removed using multi-variable MR. However, because Cis-MR typically only involves a few correlated variants, this method cannot be used to attenuate any bias. Here we use the product of coefficients methods, instead, as a way of attenuating bias in a cis-MR setting, and provide an R function for implementing our proposal. Please see https://doi.org/10.1101/2022.06.13.22276262 for more details.
 
 ## Citation 
-TBA
+TwoStepCisMR: A novel method and R package for attenuating bias in cis-MR
+Benjamin Woolf, Dipender Gill
+medRxiv 2022.06.13.22276262; doi: https://doi.org/10.1101/2022.06.13.22276262
+
 
 ## Installation  
 
@@ -153,7 +156,7 @@ adj_out$se[adj_out$method=="Inverse variance weighted"]
 
 adjbsse_out$se[adj_out$method=="Inverse variance weighted"]
 
-#example taken from (insert DIO)
+#example taken from https://doi.org/10.1101/2022.06.13.22276262
 
 ## Source code 
 
