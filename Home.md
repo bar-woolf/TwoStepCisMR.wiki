@@ -49,11 +49,11 @@ straps: Number of iterations for the bootstrap standard error
 
 ## Example
 
-Library(TwoStepCisMR)
+library(TwoStepCisMR)
 
 library(TwoSampleMR)
 
-#IL-6R coordinates (chr37) :chr1:154,377,669-154,441,926. Then we take 300Kb from this gene. 
+#IL-6R coordinates (chr37) :chr1:154,377,669-154,441,926. Then we take 300Kb from this gene.
 
 lower_limit = 154377669 - 300000
 
@@ -61,17 +61,18 @@ upper_limit = 154441926 + 300000
 
 chr<-1
 
-exp <- extract_instruments(  outcomes='ukb-d-30710_raw',  p1 = 5e-08,  clump = F,  p2 = 5e-08,  r2 = 0.001,  kb = 10000,  access_token = ieugwasr::check_access_token(),  force_server = FALSE)
+exp <- extract_instruments( outcomes='ukb-d-30710_raw', p1 = 5e-08, clump = F, access_token = ieugwasr::check_access_token(), force_server = FALSE)
 
-#filtering to snps in the LIL6R gene and then clump
+#filtering to snps in the IL6R gene and then clump
 
 exp<-subset(exp,exp$chr.exposure==chr & exp$pos.exposure>=lower_limit& exp$pos.exposure<=upper_limit)
 
 #filtering out snps that are not in the other data sets
 
-il6R_diab<-extract_outcome_data(exp$SNP, 'finn-b-T2D',   proxies = F,  rsq = 0.8,  align_alleles = 1,  palindromes = 1,  maf_threshold = 0.3,  access_token = ieugwasr::check_access_token(),  splitsize = 10000,  proxy_splitsize = 500)
+il6R_diab<-extract_outcome_data(exp$SNP, 'finn-b-T2D', proxies = F, rsq = 0.8, align_alleles = 1, palindromes = 1, maf_threshold = 0.3, access_token = 
+ieugwasr::check_access_token(), splitsize = 10000, proxy_splitsize = 500)
 
-out<- extract_outcome_data(exp$SNP, cadgwas,   proxies = F,  rsq = 0.8,  align_alleles = 1,  palindromes = 1,  maf_threshold = 0.3,  access_token = ieugwasr::check_access_token(),  splitsize = 10000,  proxy_splitsize = 500)
+out<- extract_outcome_data(exp$SNP, ‘ebi-a-GCST005195’, proxies = F, rsq = 0.8, align_alleles = 1, palindromes = 1, maf_threshold = 0.3, access_token = ieugwasr::check_access_token(), splitsize = 10000, proxy_splitsize = 500)
 
 exp<-exp[exp$SNP %in% il6R_diab$SNP ,]
 
@@ -79,23 +80,23 @@ exp<-exp[exp$SNP %in% out$SNP ,]
 
 exp<-clump_data(exp,clump_r2 = 0.1,clump_kb =10000)
 
-#get outcome data and harmonise 
+#get outcome data and harmonise
 
-out<- extract_outcome_data(exp$SNP, cadgwas,   proxies = F,  rsq = 0.8,  align_alleles = 1,  palindromes = 1,  maf_threshold = 0.3,  access_token = ieugwasr::check_access_token(),  splitsize = 10000,  proxy_splitsize = 500)
+out<- extract_outcome_data(exp$SNP, ‘ebi-a-GCST005195’, proxies = F, rsq = 0.8, align_alleles = 1, palindromes = 1, maf_threshold = 0.3, access_token = ieugwasr::check_access_token(), splitsize = 10000, proxy_splitsize = 500)
 
 crude<-harmonise_data(exp, out, action = 2)
 
-#snp confounder association  
+#snp confounder association
 
-il6R_diab<-extract_outcome_data(exp$SNP, 'finn-b-T2D',   proxies = F,  rsq = 0.8,  align_alleles = 1,  palindromes = 1,  maf_threshold = 0.3,  access_token = ieugwasr::check_access_token(),  splitsize = 10000,  proxy_splitsize = 500)
+il6R_diab<-extract_outcome_data(exp$SNP, 'finn-b-T2D', proxies = F, rsq = 0.8, align_alleles = 1, palindromes = 1, maf_threshold = 0.3, access_token = ieugwasr::check_access_token(), splitsize = 10000, proxy_splitsize = 500)
 
 il6R_diab<-harmonise_data(exp, il6R_diab, action = 2)
 
-#mediator outcome analysis 
+#mediator outcome analysis
 
-diab <- extract_instruments(  outcomes='finn-b-T2D',  p1 = 5e-08,  clump = TRUE,  p2 = 5e-08,  r2 = 0.001,  kb = 10000,   access_token = ieugwasr::check_access_token(),  force_server = FALSE)
+diab <- extract_instruments( outcomes='finn-b-T2D', p1 = 5e-08, clump = TRUE, p2 = 5e-08, r2 = 0.001, kb = 10000, access_token = ieugwasr::check_access_token(), force_server = FALSE)
 
-diab_out<- extract_outcome_data(diab$SNP, cadgwas,   proxies = T,  rsq = 0.8,  align_alleles = 1,  palindromes = 1,  maf_threshold = 0.3,  access_token = ieugwasr::check_access_token(),  splitsize = 10000,  proxy_splitsize = 500)
+diab_out<- extract_outcome_data(diab$SNP, ‘ebi-a-GCST005195’, proxies = T, rsq = 0.8, align_alleles = 1, palindromes = 1, maf_threshold = 0.3, access_token = ieugwasr::check_access_token(), splitsize = 10000, proxy_splitsize = 500)
 
 diab_harm<- harmonise_data(diab, diab_out, action = 2)
 
@@ -103,8 +104,7 @@ diab_out <- mr(diab_harm, method_list=c("mr_ivw","mr_egger_regression","mr_weigh
 
 diab_out<-merge(diab_out,mr_heterogeneity(diab_harm), by=c("id.outcome", "method", "id.exposure", "outcome","exposure") , all=TRUE )
 
-#becuase there is evidence of pleiotropy we used WM
-
+#because there is evidence of pleiotropy we used WM
 
 #estimate back door path
 
@@ -114,7 +114,8 @@ adj_bsse<-adj
 
 for (i in crude$SNP){
 
-a<-TSCMR(Bgo=crude$beta.outcome[crude$SNP==i], SEgo=crude$se.outcome[crude$SNP==i],Bgc=il6R_diab$beta.outcome[il6R_diab$SNP==i], SEgc=il6R_diab$se.outcome[il6R_diab$SNP==i],Bco=diab_out$b[diab_out$method=="Weighted median"], SEco=diab_out$se[diab_out$method=="Weighted median"])
+a<-TSCMR(Bgo=crude$beta.outcome[crude$SNP==i], SEgo=crude$se.outcome[crude$SNP==i],Bgc=il6R_diab$beta.outcome[il6R_diab$SNP==i], 
+SEgc=il6R_diab$se.outcome[il6R_diab$SNP==i],Bco=diab_out$b[diab_out$method=="Weighted median"], SEco=diab_out$se[diab_out$method=="Weighted median"])
 
 adj$beta.outcome[adj$SNP==i]<-a$Bgo
 
@@ -142,10 +143,8 @@ adj_out$b[adj_out$method=="Inverse variance weighted"]
 
 #% change
 
-100*adj_out$b[adj_out$method=="Inverse variance weighted"]/crude_out$b[crude_out$method=="Inverse variance weighted"]
-  
-#Crude SE
-
+100*(adj_out$b[adj_out$method=="Inverse variance weighted"]-crude_out$b[crude_out$method=="Inverse variance 
+weighted"])/crude_out$b[crude_out$method=="Inverse variance weighted"] #Crude SE
 crude_out$se[crude_out$method=="Inverse variance weighted"]
 
 #Error prop SE
@@ -158,47 +157,51 @@ adjbsse_out$se[adj_out$method=="Inverse variance weighted"]
 
 #example taken from https://doi.org/10.1101/2022.06.13.22276262
 
+
+
 ## Source code 
 
+
 TSCMR<-function(Bgo, SEgo,Bgc, SEgc,Bco, SEco,straps=1e6){
-  
-  #adjusted gene-outcome association 
 
-  Bgo2<-Bgo-(Bgc*Bco)
-  
-  #boostrap se
+#adjusted gene-outcome association
 
-  set.seed(496)
+Bgo2<-Bgo-(Bgc*Bco)
 
-  Bgo_boot = rnorm(straps, Bgo, SEgo)
+#boostrap se
 
-  Bgc_boot = rnorm(straps, Bgc, SEgc)
+set.seed(496)
 
-  Bco_boot = rnorm(straps, Bco, SEco)
+Bgo_boot = rnorm(straps, Bgo, SEgo)
 
-  indirect = Bgo_boot- (Bgc_boot*Bco_boot)
+Bgc_boot = rnorm(straps, Bgc, SEgc)
 
-  #quantile(indirect, prob=c(0.025, 0.975)) #this gives you the 95% CI
+Bco_boot = rnorm(straps, Bco, SEco)
 
-  BSSE<-sd(indirect) # this gives you the boot strapped SE
+indirect = Bgo_boot- (Bgc_boot*Bco_boot)
 
-  #error propgagated SE
+#quantile(indirect, prob=c(0.025, 0.975)) #this gives you the 95% CI
 
-  EPSE<- (SEgo^2 + ((Bgc*Bco)^2)*(  (SEgc/Bgc)^2 + (SEco/Bco)^2    )   )^0.5
-  
-  out<-as.data.frame(1)
+BSSE<-sd(indirect) # this gives you the boot strapped SE
 
-  out$Bgo<-Bgo2
+#error propgagated SE
 
-  out$BSSE<-BSSE
+EPSE<- (SEgo^2 + ((BgcBco)^2)( (SEgc/Bgc)^2 + (SEco/Bco)^2 ) )^0.5
 
-  out$EPSE<-EPSE
+out<-as.data.frame(1)
 
-  out<-out[,-1]
+out$Bgo<-Bgo2
 
-  return(out)
+out$BSSE<-BSSE
+
+out$EPSE<-EPSE
+
+out<-out[,-1]
+
+return(out)
 
 }
+
 
 ## Contact 
 
