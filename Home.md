@@ -202,14 +202,14 @@ return(out)
 
 ## Other cis-MR Functions
 
-I have included other functions that I find useful in cis MR settings here. If you use them, please cite both this package and any associated packages
+I have included other functions that I find useful in cis MR settings here. If you use them, please cite both this package and any associated packages and/or papers (which I mention bellow). 
 
 
 ### IVW with correlated variants 
 
 IVWcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "RE", FirstOrderSE = T)
 
-This function implements IVW with correlated variants. Code taken from DOI: 10.1002/gepi.22077
+This function implements IVW with correlated variants. Code taken from DOI: 10.1002/gepi.22077 Please cite this paper if you use the function. 
 
 betaXG: SNP-exposure associations.
 
@@ -245,7 +245,7 @@ N:  The sample size of the GWAS
 
 ldcheck_2SMR(dat, candidate_snp, snp_EA_OA, SNPrank = 30, ldr2 = 0.8)
 
-This function performs LD Check, see https://www.nature.com/articles/s41588-020-0682-6#Sec30 
+This function performs LD Check, see https://www.nature.com/articles/s41588-020-0682-6#Sec30  Please cite this paper if you use the function. 
 
 dat: a two-sample MR data frame
 
@@ -262,7 +262,7 @@ ldr2: minimum LD r2 needed to pass LD check.
 
 cisLeave1out(SNP, beta.exposure, se.exposure, beta.outcome, se.outcome,  method = "RE", sm, gene = NA, matrix)
 
-This function implements a leave one out analysis using IVW with correlated variants. Requires installation of the meta R package. 
+This function implements a leave one out analysis using IVW with correlated variants. Requires installation of the meta R package, please cite this package if you use the function. 
 
 betaXG: SNP-exposure associations.
 
@@ -287,7 +287,7 @@ FirstOrderSE: Use first or second order approximations of the standard error. De
 
 EGGERcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "GWLR", FirstOrderSE = T)
 
-This function implements MR Egger with correlated variants. Code taken from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5506233/
+This function implements MR Egger with correlated variants. Code taken from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5506233/ Please cite this paper if you use the function. 
 
 betaXG: SNP-exposure associations.
 
