@@ -200,6 +200,110 @@ return(out)
 
 }
 
+## Other cis-MR Functions
+
+I have included other functions that I find useful in cis MR settings here. If you use them, please cite both this package and any associated packages
+
+
+### IVW with correlated variants 
+
+IVWcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "RE", FirstOrderSE = T)
+
+This function implements IVW with correlated variants. Code taken from DOI: 10.1002/gepi.22077
+
+betaXG: SNP-exposure associations.
+
+betaYG: SNP-outcome associations.
+
+sebetaXG: Standard error of the SNP-exposure associations.
+
+sebetaYG: Standard error of the SNP-outcome associations
+
+rho: SNP correlation matrix
+
+method: fixed (FE) or random effects (RE, default)
+
+FirstOrderSE: Use first or second order approximations of the standard error. Default is to use first order (i.e. SE = sebetaYG/betaXG)
+
+
+### F statistic with correlated variants
+
+F_cor(betaXG, sebetaXG, rho, N = NA)
+
+This function estimates the F stat with correlated variants. If N is specified then it will also return the mean r^2
+
+betaXG: SNP-exposure associations.
+
+sebetaXG: Standard error of the SNP-exposure associations.
+
+rho: SNP correlation matrix
+
+N:  The sample size of the GWAS
+
+
+### LD Check (with TwoSampleMR formatted data)
+
+ldcheck_2SMR(dat, candidate_snp, snp_EA_OA, SNPrank = 30, ldr2 = 0.8)
+
+This function performs LD Check, see https://www.nature.com/articles/s41588-020-0682-6#Sec30 
+
+dat: a two-sample MR data frame
+
+candidate_snp: candidate lead SNP rsid
+
+snp_EA_OA: candidate SNP formatted as rsid_effectallele_otherallele
+
+SNPrank:  The number of lead SNPs to include in the analysis. Put as NA to instead check for SNPs p < 1e-5
+
+ldr2: minimum LD r2 needed to pass LD check.
+
+
+### Leave one out with correlated variants 
+
+cisLeave1out(SNP, beta.exposure, se.exposure, beta.outcome, se.outcome,  method = "RE", sm, gene = NA, matrix)
+
+This function implements a leave one out analysis using IVW with correlated variants. Requires installation of the meta R package. 
+
+betaXG: SNP-exposure associations.
+
+betaYG: SNP-outcome associations.
+
+sebetaXG: Standard error of the SNP-exposure associations.
+
+sebetaYG: Standard error of the SNP-outcome associations
+
+matrix: SNP correlation matrix
+
+sm: Estimator type (see meta R package documentation)
+
+method: fixed (FE) or random effects (RE, default) IVW
+
+gene: colname specifying which gene SNPs come from if stratifying by locus will be useful. 
+
+FirstOrderSE: Use first or second order approximations of the standard error. Default is to use first order (i.e. SE = sebetaYG/betaXG)
+
+
+### cis MR Egger
+
+EGGERcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "GWLR", FirstOrderSE = T)
+
+This function implements MR Egger with correlated variants. Code taken from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5506233/
+
+betaXG: SNP-exposure associations.
+
+betaYG: SNP-outcome associations.
+
+sebetaXG: Standard error of the SNP-exposure associations.
+
+sebetaYG: Standard error of the SNP-outcome associations
+
+rho: SNP correlation matrix
+
+method: method for accounting for SNP correlations. Can be set to "GWLR" (generalized weighted linear regression, the default) or "LRwCd"  (linear regression command after weighting the data by a Cholesky decomposition)
+
+FirstOrderSE: Use first or second order approximations of the standard error. Default is to use first order (i.e. SE = sebetaYG/betaXG)
+
+
 
 ## Contact 
 
