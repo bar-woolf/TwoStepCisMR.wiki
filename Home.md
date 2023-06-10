@@ -209,7 +209,7 @@ I have included other functions that I find useful in cis MR settings here. If y
 
 IVWcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "RE", FirstOrderSE = T)
 
-This function implements IVW with correlated variants. Code taken from DOI: 10.1002/gepi.22077 Please cite this paper if you use the function. 
+This function implements IVW with correlated variants. Code based on code from DOI: 10.1002/gepi.22077 Please cite this paper if you use the function. 
 
 betaXG: SNP-exposure associations.
 
@@ -287,7 +287,7 @@ FirstOrderSE: Use first or second order approximations of the standard error. De
 
 EGGERcorrel(betaYG, sebetaYG, betaXG, sebetaXG, rho, method = "GWLR", FirstOrderSE = T)
 
-This function implements MR Egger with correlated variants. Code taken from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5506233/ Please cite this paper if you use the function. 
+This function implements MR Egger with correlated variants. Code  based on code from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5506233/ Please cite this paper if you use the function. 
 
 betaXG: SNP-exposure associations.
 
