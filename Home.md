@@ -4,6 +4,8 @@
 
 Many biases in polygenic MR can be removed using multi-variable MR. However, because Cis-MR typically only involves a few correlated variants, this method cannot be used to attenuate any bias. Here we use the product of coefficients methods, instead, as a way of attenuating bias in a cis-MR setting, and provide an R function for implementing our proposal. Please see https://doi.org/10.3390/genes13091541 for more details.
 
+I've also extended the package to facilitate the implementation of other methods (currently: correlated variant IVW & MR Egger, leave-one-out, and LD Check) which I use in cis-MR settings. 
+
 ## Citation 
 Woolf, B.; Zagkos, L.; Gill, D. TwoStepCisMR: A Novel Method and R Package for Attenuating Bias in cis‐Mendelian Randomization Analyses. Genes 2022, 13, 1541. https://doi.org/10.3390/genes13091541
 
